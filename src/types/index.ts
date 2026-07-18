@@ -43,3 +43,4 @@ export {
 } from './multimodal.js'
 export * from './trace.js'
 export * from './evaluation-report.js'
+export * from './benchmark-report.js'

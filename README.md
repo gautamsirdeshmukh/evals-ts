@@ -58,6 +58,55 @@ const report = await experiment.runEvaluationsAsync(async (evaluationCase) => ca
 })
 ```
 
+## Benchmarking Agent Variants
+
+`Benchmark` runs the same cases and evaluators against named targets, then
+derives quality and mechanical comparisons from paired trials:
+
+```ts
+import { Agent, type AgentConfig, type InvokeArgs } from '@strands-agents/sdk'
+import { Benchmark, Case, agentTarget } from '@strands-agents/evals'
+import { GoalSuccessRateEvaluator } from '@strands-agents/evals/evaluators'
+import { getWeather } from './tools.js'
+
+const common: AgentConfig = {
+  model: 'global.anthropic.claude-sonnet-4-6',
+  tools: [getWeather],
+  printer: false,
+}
+
+const benchmark = new Benchmark<InvokeArgs, string>({
+  name: 'tool-executor-comparison',
+  cases: [
+    new Case({
+      name: 'three-cities',
+      input: 'Get the weather in Seattle, Austin, and Boston.',
+      expectedAssertion: 'Reports the weather for all three cities.',
+    }),
+  ],
+  evaluators: [new GoalSuccessRateEvaluator()],
+  iterations: 20,
+  warmupIterations: 1,
+})
+
+const report = await benchmark.run(
+  {
+    sequential: agentTarget(() => new Agent({ ...common, toolExecutor: 'sequential' })),
+    concurrent: agentTarget(() => new Agent({ ...common, toolExecutor: 'concurrent' })),
+  },
+  { baseline: 'sequential', concurrency: 1 },
+)
+
+report.display()
+console.log(report.compare('concurrent').measurements.latency)
+await report.toFile('tool-executor-comparison.json')
+```
+
+`agentTarget` records end-to-end latency, model latency, token usage, and cycle
+count. Each trial gets a fresh agent, cloned case, and session ID. See the
+[benchmarking guide](docs/user-guide/observability-evaluation/benchmarking.md)
+for custom harness targets, report semantics, and the persisted JSON format.
+
 ## Evaluation Tasks
 
 A task may return its output directly, or return a structured result containing
