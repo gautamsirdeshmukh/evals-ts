@@ -66,6 +66,10 @@
       "types": "./dist/experimental/redteam/index.d.ts",
       "default": "./dist/experimental/redteam/index.js"
     },
+    "./experimental/comparison": {
+      "types": "./dist/experimental/comparison/index.d.ts",
+      "default": "./dist/experimental/comparison/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -74,6 +78,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "example:comparison": "npm run build && node examples/comparison-experiment.mjs",
+    "example:private-code-comparison": "npm run build && node examples/private-code-comparison.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

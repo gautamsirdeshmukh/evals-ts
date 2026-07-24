@@ -6,6 +6,12 @@ export { EvaluationReport } from './types/evaluation-report.js'
 export { DiagnosisConfig, type DiagnosisConfigOptions } from './types/detector.js'
 export { ActorSimulator, UserSimulator } from './simulation/index.js'
 export { StrandsEvalsTelemetry, getTracer } from './telemetry/index.js'
+export {
+  ComparisonExperiment,
+  ComparisonReport,
+  type ComparisonExperimentOptions,
+  type ComparisonRunOptions,
+} from './experimental/comparison/index.js'
 
 export * as chaos from './chaos/index.js'
 export * as detectors from './detectors/index.js'

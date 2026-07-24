@@ -1,0 +1,38 @@
+export {
+  ComparisonExperiment,
+  type ComparisonAgent,
+  type ComparisonAgentMap,
+  type ComparisonAgentMetrics,
+  type ComparisonAgentResult,
+  type ComparisonAgentSource,
+  type ComparisonExperimentOptions,
+  type ComparisonInput,
+  type ComparisonRunOptions,
+} from './experiment.js'
+export {
+  COMPARISON_METRIC_NAMES,
+  ComparisonReport,
+  summarizeDistribution,
+  type AgentComparisonSummary,
+  type ComparisonDeltaSummary,
+  type ComparisonEvaluationResult,
+  type ComparisonMetricName,
+  type ComparisonReportData,
+  type ComparisonRun,
+  type ComparisonRunFailure,
+  type ComparisonRunMetrics,
+  type ComparisonToolMetrics,
+  type DistributionSummary,
+  type ScoreSummary,
+  type ToolSummary,
+} from './report.js'
+export {
+  buildComparisonSession,
+  deriveToolCallsFromTraces,
+  flattenAgentTraces,
+  summarizeToolTiming,
+  type CapturedToolCall,
+  type ComparisonAgentTrace,
+  type ComparisonTurnTrace,
+  type ToolTimingSummary,
+} from './trace.js'
